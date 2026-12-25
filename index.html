@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Учебный сканер файлов</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 30px auto; }
+    #result { margin-top: 20px; white-space: pre-wrap; }
+    .threat { color: red; font-weight: bold; }
+    .ok { color: green; }
+  </style>
+</head>
+<body>
+  <h1>Учебный сканер файлов</h1>
+  <p>Выберите файлы — я посчитаю их SHA-256 и сверю с базой сигнатур.</p>
+  <input type="file" id="picker" multiple>
+  <div id="result"></div>
+
+  <script>
+    // Сигнатуры — SHA-256. Вставьте сюда хеши «опасных» файлов
+    const SIGNATURES = {
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": "Trojan.TestExample"
+    };
+
+    document.getElementById("picker").addEventListener("change", async (e) => {
+      const out = document.getElementById("result");
+      out.textContent = "";
+      let threats = 0;
+
+      for (const file of e.target.files) {
+        const buffer = await file.arrayBuffer();
+        const hash = await crypto.subtle.digest("SHA-256", buffer);
+        const hex = [...new Uint8Array(hash)]
+          .map(b => b.toString(16).padStart(2, "0")).join("");
+
+        if (SIGNATURES[hex]) {
+          out.innerHTML += `<span class="threat">[!] УГРОЗА: ${file.name} — ${SIGNATURES[hex]}</span>\n`;
+          threats++;
+        } else {
+          out.innerHTML += `<span class="ok">[OK] ${file.name}</span>\n`;
+        }
+      }
+      out.innerHTML += `\nНайдено угроз: ${threats}`;
+    });
+  </script>
+</body>
+</html>
