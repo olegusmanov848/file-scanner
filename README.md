@@ -19,7 +19,7 @@
 
 ## Веб-версия
 
-Демо доступно по адресу: `https://ВАШ_ЛОГИН.github.io/file-scanner/`
+Демо доступно по адресу: [`https://ВАШ_ЛОГИН.github.io/file-scanner/`](https://olegusmanov848.github.io/file-scanner/)
 
 1. Откройте страницу.
 2. Выберите один или несколько файлов.
